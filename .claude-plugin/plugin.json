@@ -1,0 +1,18 @@
+{
+  "name": "claude-cost-tracker",
+  "version": "0.1.0",
+  "description": "Track Claude Code API spend per session, model, and tool. Local SQLite/JSONL, no telemetry.",
+  "author": { "name": "Gregory" },
+  "license": "MIT",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          { "type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/track-cost.js" }
+        ]
+      }
+    ]
+  },
+  "commands": ["commands/cost.md"]
+}
